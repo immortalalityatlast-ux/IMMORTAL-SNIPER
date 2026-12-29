@@ -1,207 +1,141 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080812">
 <title>IMMORTAL SNIPER</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #08060f;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.container {
-    width: 100%;
-    max-width: 450px;
-    padding: 25px;
-    text-align: center;
-}
-
-.logo {
-    color: #d6a8ff;
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #a18bb8;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 65px;
-}
-
-.generator {
-    width: 100%;
-    height: 190px;
-    border-radius: 25px;
-    border: 2px solid #c69aff;
-    background: linear-gradient(145deg, #281044, #10091d);
-    color: #ffffff;
-    font-size: 29px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    box-shadow: 0 0 30px #812aff55;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.generator:active {
-    transform: scale(0.96);
-    box-shadow: 0 0 45px #a34dff;
-}
-
-.generator:disabled {
-    opacity: 0.6;
-}
-
-.result {
-    margin-top: 35px;
-    padding: 30px 15px;
-    border: 1px solid #50316d;
-    border-radius: 20px;
-    background: #100b19;
-}
-
-.result-label {
-    color: #a18bb8;
-    font-size: 12px;
-    letter-spacing: 3px;
-}
-
-.signal {
-    font-size: 45px;
-    font-weight: 900;
-    margin: 18px 0;
-    color: #d6a8ff;
-}
-
-.signal.call {
-    color: #32e69a;
-}
-
-.signal.put {
-    color: #ff547b;
-}
-
-.signal.wait {
-    color: #ffc857;
-}
-
-.note {
-    color: #81758e;
-    font-size: 11px;
-    margin-top: 25px;
-    line-height: 1.6;
-}
-
-.footer {
-    margin-top: 45px;
-    color: #604b75;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
+:root{--bg:#080812;--panel:#111122;--panel2:#17172b;--gold:#e8bd59;--purple:#8c62ff;--muted:#a7a5ba;--green:#35d49a;--red:#ff627c;--line:#292943}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#28204a 0,#080812 55%);color:#f4f1ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:18px 14px 34px}.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:20px}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}.pill{border:1px solid var(--line);background:#151528;border-radius:30px;padding:7px 11px;color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#17172b,#10101d);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 10px 28px #0005}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.price{font-size:31px;font-weight:800;letter-spacing:.5px;margin:6px 0}.gold{color:var(--gold)}.section{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1.5px;margin-bottom:12px}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:13px 16px;font-weight:800;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(100deg,#a77cff,#6741d8);color:white}.secondary{background:#24243a;color:#eee;border:1px solid #383853}.danger{background:#48202d;color:#ffb7c2;border:1px solid #733044}
+input{width:100%;padding:13px;border-radius:11px;background:#090914;border:1px solid #383853;color:#fff;outline:none;margin:8px 0}input:focus{border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#0b0b17;border:1px solid #25253b;border-radius:12px;padding:12px}.metric strong{display:block;font-size:17px;margin-top:5px}.signal{min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.signalword{font-size:34px;font-weight:950;letter-spacing:2px}.call{color:var(--green)}.put{color:var(--red)}.wait{color:var(--gold)}
+.bar{height:6px;background:#28283d;border-radius:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));width:0}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:6px}.online{background:var(--green);box-shadow:0 0 8px var(--green)}.warning{color:#ffcf7b}
+@media(min-width:600px){main{padding-top:28px}.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
-<body>
-
-<div class="container">
-
-    <div class="logo">IMMORTAL</div>
-    <div class="subtitle">SNIPER TRADING SYSTEM</div>
-
-    <button class="generator" id="generate">
-        GENERATE
-    </button>
-
-    <div class="result">
-        <div class="result-label">SIGNAL RESULT</div>
-        <div class="signal" id="signal">READY</div>
-        <div id="description">Press GENERATE to begin</div>
-    </div>
-
-    <div class="note">
-        DEMONSTRATION MODE<br>
-        Simulated signals only. No live market analysis.
-    </div>
-
-    <div class="footer">
-        IMMORTAL SNIPER © 2026
-    </div>
-
-</div>
-
+<body><main>
+<header class="top"><div><div class="brand">IMMORTAL SNIPER</div><div class="sub">EUR/USD • SIGNAL ENGINE</div></div><div class="pill"><span id="dot" class="statusdot"></span><span id="connection">OFFLINE</span></div></header>
+<section class="card">
+ <div class="row"><div><div class="tiny">LIVE MARKET PRICE</div><div class="price" id="price">—</div><div class="tiny" id="ticktime">Waiting for market data</div></div><div class="pill">EUR / USD</div></div>
+ <div class="row" style="margin-top:14px"><span class="tiny">Feed: Twelve Data</span><span class="tiny" id="feedstate">Not connected</span></div>
+</section>
+<section class="card">
+ <div class="section">SIGNAL GENERATOR</div>
+ <div class="signal"><div id="signal" class="signalword wait">WAIT</div><div id="reason" class="muted">Connect a live price feed to begin analysis.</div><div id="countdown" class="tiny" style="margin-top:8px">5-second expiry • signals only</div></div>
+ <div class="grid">
+  <div class="metric"><span class="tiny">RSI (14)</span><strong id="rsi">—</strong></div>
+  <div class="metric"><span class="tiny">EMA 9 / 21</span><strong id="ema">—</strong></div>
+  <div class="metric"><span class="tiny">MACD</span><strong id="macd">—</strong></div>
+  <div class="metric"><span class="tiny">AGREEMENT</span><strong id="agree">0 / 3</strong></div>
+ </div>
+ <div class="tiny" style="margin-top:12px">Indicator agreement is a rule-based score, not a probability of winning.</div>
+</section>
+<section class="card">
+ <div class="section">CONNECT MARKET DATA</div>
+ <label class="tiny" for="api">Twelve Data API key</label>
+ <input id="api" type="password" placeholder="Paste your API key" autocomplete="off">
+ <div class="tiny">The key is used in this browser to connect directly to Twelve Data. Do not use a shared/public key here.</div>
+ <div class="actions" style="margin-top:12px"><button id="connect" class="primary">CONNECT FEED</button><button id="disconnect" class="secondary" disabled>DISCONNECT</button></div>
+ <div id="notice" class="tiny warning" style="margin-top:10px">Live EUR/USD streaming may require a paid Twelve Data plan. Free accounts are limited to trial symbols.</div>
+</section>
+<section class="card">
+ <div class="row"><div class="section" style="margin:0">SIGNAL HISTORY</div><button id="clear" class="secondary" style="padding:7px 10px;font-size:11px">CLEAR</button></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>TIME</th><th>SIGNAL</th><th>ENTRY</th><th>STATUS</th></tr></thead><tbody id="history"><tr><td colspan="4" class="muted">No signals yet.</td></tr></tbody></table></div>
+</section>
+<section class="card">
+ <div class="section">ENGINE RULES</div>
+ <div class="tiny">CALL: EMA 9 above EMA 21, MACD bullish, RSI 50–70.</div>
+ <div class="tiny" style="margin-top:6px">PUT: EMA 9 below EMA 21, MACD bearish, RSI 30–50.</div>
+ <div class="tiny" style="margin-top:6px">WAIT: indicators disagree, insufficient ticks, or stale feed.</div>
+ <div class="tiny warning" style="margin-top:10px">This is an experimental tick-based indicator, not a validated 5-second strategy. External EUR/USD prices may differ from Pocket Option quotes. No trades are placed automatically.</div>
+</section>
+<div class="tiny" style="text-align:center;padding:8px">IMMORTAL SNIPER • MANUAL EXECUTION ONLY</div>
+</main>
 <script>
-
-const tg = window.Telegram?.WebApp;
-
-if (tg) {
-    tg.ready();
-    tg.expand();
+(()=>{
+const $=id=>document.getElementById(id);
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+let ws=null,heartbeat=null,prices=[],lastTick=0,currentPrice=null,signalTimer=null,activeSignal=null,history=[];
+const fmt=n=>Number(n).toFixed(5);
+function setConnection(on,label){$('connection').textContent=label;$('dot').className='statusdot'+(on?' online':'');$('connect').disabled=on;$('disconnect').disabled=!on;$('feedstate').textContent=label;}
+function ema(values,period){if(values.length<period)return null;const k=2/(period+1);let v=values.slice(0,period).reduce((a,b)=>a+b,0)/period;for(let i=period;i<values.length;i++)v=values[i]*k+v*(1-k);return v;}
+function rsi(values,p=14){if(values.length<=p)return null;let gains=0,losses=0;for(let i=values.length-p;i<values.length;i++){const d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d;}if(losses===0)return 100;return 100-100/(1+(gains/p)/(losses/p));}
+function macd(values){if(values.length<35)return null;const fast=ema(values,12),slow=ema(values,26);return fast-slow;}
+function showWait(reason){$('signal').textContent='WAIT';$('signal').className='signalword wait';$('reason').textContent=reason;$('countdown').textContent='5-second expiry • signals only';}
+function updateEngine(){
+ const age=Date.now()-lastTick;
+ if(age>5000){showWait('Price feed is stale. Waiting for a fresh tick.');return;}
+ const e9=ema(prices,9),e21=ema(prices,21),rv=rsi(prices),m=macd(prices);
+ $('rsi').textContent=rv===null?'—':rv.toFixed(1);
+ $('ema').textContent=e9===null||e21===null?'—':fmt(e9)+' / '+fmt(e21);
+ $('macd').textContent=m===null?'—':m.toFixed(6);
+ if(e9===null||e21===null||rv===null||m===null){$('agree').textContent='0 / 3';showWait('Collecting enough live ticks (minimum 35).');return;}
+ const up=e9>e21, macdUp=m>0, rsiUp=rv>=50&&rv<=70;
+ const down=e9<e21, macdDown=m<0, rsiDown=rv>=30&&rv<=50;
+ const upCount=[up,macdUp,rsiUp].filter(Boolean).length;
+ const downCount=[down,macdDown,rsiDown].filter(Boolean).length;
+ $('agree').textContent=Math.max(upCount,downCount)+' / 3';
+ if(upCount===3)emitSignal('CALL','3 bullish conditions agree');
+ else if(downCount===3)emitSignal('PUT','3 bearish conditions agree');
+ else showWait('No full indicator agreement. Avoid forcing a trade.');
 }
-
-const button = document.getElementById("generate");
-const signal = document.getElementById("signal");
-const description = document.getElementById("description");
-
-button.addEventListener("click", function() {
-
-    button.disabled = true;
-    signal.className = "signal";
-    signal.textContent = "SCANNING";
-    description.textContent = "Preparing demonstration...";
-
-    setTimeout(function() {
-
-        const signals = ["CALL", "PUT", "WAIT"];
-
-        const result = signals[
-            Math.floor(Math.random() * signals.length)
-        ];
-
-        signal.textContent = result;
-        signal.className = "signal " + result.toLowerCase();
-
-        if (result === "CALL") {
-            description.textContent = "Simulated upward direction";
-        }
-
-        else if (result === "PUT") {
-            description.textContent = "Simulated downward direction";
-        }
-
-        else {
-            description.textContent = "Simulated no-trade condition";
-        }
-
-        button.disabled = false;
-
-        if (tg) {
-            tg.HapticFeedback.impactOccurred("medium");
-        }
-
-    }, 1200);
-
-});
-
+function emitSignal(side,why){
+ if(activeSignal&&activeSignal.side===side&&Date.now()<activeSignal.ends)return;
+ if(activeSignal&&Date.now()<activeSignal.ends)return;
+ activeSignal={side,entry:currentPrice,ends:Date.now()+5000,created:Date.now()};
+ $('signal').textContent=side;$('signal').className='signalword '+(side==='CALL'?'call':'put');
+ $('reason').textContent=why+' • manual decision only';
+ const item={time:new Date().toLocaleTimeString(),side,entry:currentPrice,status:'ACTIVE',ends:activeSignal.ends};
+ history.unshift(item);history=history.slice(0,20);renderHistory();
+}
+function renderHistory(){
+ $('history').innerHTML=history.length?history.map(x=>`<tr><td>${x.time}</td><td class="${x.side==='CALL'?'call':'put'}">${x.side}</td><td>${fmt(x.entry)}</td><td>${x.status}</td></tr>`).join(''):'<tr><td colspan="4" class="muted">No signals yet.</td></tr>';
+}
+function onPrice(p,ts){
+ if(!Number.isFinite(p)||p<=0)return;
+ currentPrice=p;lastTick=Date.now();prices.push(p);if(prices.length>300)prices.shift();
+ $('price').textContent=fmt(p);$('ticktime').textContent='Last tick: '+new Date(ts?ts*1000:Date.now()).toLocaleTimeString();
+ updateEngine();
+}
+$('connect').onclick=()=>{
+ const key=$('api').value.trim();if(!key){$('notice').textContent='Paste your Twelve Data API key first.';return;}
+ if(ws)ws.close();
+ setConnection(false,'CONNECTING');
+ try{
+  ws=new WebSocket('wss://ws.twelvedata.com/v1/quotes/price?apikey='+encodeURIComponent(key));
+  ws.onopen=()=>{ws.send(JSON.stringify({action:'subscribe',params:{symbols:'EUR/USD'}}));setConnection(true,'CONNECTED');$('notice').textContent='Connected. Waiting for EUR/USD ticks and building indicator history.';heartbeat=setInterval(()=>{if(ws?.readyState===1)ws.send(JSON.stringify({action:'heartbeat'}));},10000);};
+  ws.onmessage=e=>{
+   let d;try{d=JSON.parse(e.data)}catch{return;}
+   if(d.event==='price'&&d.symbol==='EUR/USD')onPrice(Number(d.price),Number(d.timestamp));
+   if(d.event==='subscribe-status'&&d.status!=='ok')$('notice').textContent='Subscription issue: '+JSON.stringify(d.fails||d);
+   if(d.event==='error'||d.status==='error')$('notice').textContent='Feed error: '+(d.message||JSON.stringify(d));
+  };
+  ws.onerror=()=>{$('notice').textContent='WebSocket error. Check API key and plan access.';};
+  ws.onclose=()=>{clearInterval(heartbeat);setConnection(false,'OFFLINE');};
+ }catch(err){$('notice').textContent='Could not connect: '+err.message;setConnection(false,'OFFLINE');}
+};
+$('disconnect').onclick=()=>{if(ws)ws.close();clearInterval(heartbeat);ws=null;setConnection(false,'OFFLINE');showWait('Disconnected from market data.');};
+$('clear').onclick=()=>{history=[];renderHistory();};
+setInterval(()=>{
+ if(activeSignal){
+  const remain=activeSignal.ends-Date.now();
+  if(remain<=0){
+   const a=activeSignal;activeSignal=null;
+   const item=history.find(x=>x.ends===a.ends);
+   if(item){item.status='EXPIRED';renderHistory();}
+   $('countdown').textContent='Signal expired. Awaiting next setup.';
+  }else $('countdown').textContent='Signal expires in '+(remain/1000).toFixed(1)+'s';
+ }else if(lastTick&&Date.now()-lastTick>5000)showWait('Price feed is stale. Waiting for a fresh tick.');
+},100);
+})();
 </script>
-
-</body>
-</html>
+</body></html>
